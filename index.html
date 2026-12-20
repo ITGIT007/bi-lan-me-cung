@@ -2,17 +2,17 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="51debb022138">
+<meta name="build" content="7caa38bdaf2e">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#1f3d33">
+<meta name="theme-color" content="#81c784">
 <title>Bi Lăn Mê Cung Gỗ – Trượt Thanh Gỗ Mở Đường</title>
 <meta name="description" content="Game trí tuệ: trượt các thanh gỗ ngang dọc để mở đường, rồi nghiêng bảng cho viên bi lăn vào lỗ. 25 màn từ dễ đến khó. Chơi bằng bàn tay qua camera (MediaPipe) hoặc chuột/chạm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
-  :root { --a:#ffd54f; --c1:#6b3f1f; --c2:#3e2410; --bd:#1c0f05; --pill:rgba(40,22,8,.78); }
+  :root { --a:#ffd54f; --c1:#2e7d32; --c2:#1b5e20; --bd:#0b2e0f; --pill:rgba(27,94,32,.88); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; overflow:hidden; background:#1f3d33; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#81c784; color:#fff; font-family:"Baloo 2","Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
   #game { position:fixed; inset:0; display:block; touch-action:none; }
   .hidden { display:none !important; }
   #hud { position:fixed; left:0; right:0; top:0; padding:max(8px, env(safe-area-inset-top)) 10px 8px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; pointer-events:none; z-index:2; }
@@ -845,7 +845,7 @@ const GAME = {
       if (d >= n && roll1.tEnd == null) { roll1.tEnd = roll1.t; if (roll1.res === 'win') sfx.drop(cx_(roll1.to)); else if (roll1.res === 'trap') sfx.trap(); } if (roll1.tEnd != null && roll1.t - roll1.tEnd > ((roll1.res === 'win' || roll1.res === 'trap') ? 0.45 : 0.05)) { if (!roll1.done) { roll1.done = true; finishRoll(); } } }
   },
   draw(c, t) {
-    if (!lv) { c.fillStyle = '#1f3d33'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
+    if (!lv) { c.fillStyle = '#81c784'; c.fillRect(0, 0, W, H); return; } if (!bgCv) buildBg(); c.drawImage(bgCv, 0, 0, W, H);
     const tx = roll1 ? tilt.x * 4 : 0, ty = roll1 ? tilt.y * 4 : 0; c.save(); c.translate(tx, ty); c.drawImage(boardCv, BX - 10, BY - 10, boardCv.width / DPR, boardCv.height / DPR);
     if (!won) { const a = 0.25 + Math.sin(t * 3) * 0.15; c.strokeStyle = `rgba(255,213,79,${a})`; c.lineWidth = 3; c.beginPath(); c.arc(cx_(lv.hole), cy_(lv.hole), S * 0.5 + Math.sin(t * 3) * 3, 0, TAU); c.stroke(); }
     for (let i = 0; i < lv.bars.length; i++) if (!(drag && drag.i === i)) drawBar(c, i, t); drawBall(c, t); if (drag) drawBar(c, drag.i, t); c.restore();
