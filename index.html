@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="d516a1f48349">
+<meta name="build" content="bd36307987d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#81c784">
 <title>Bi Lăn Mê Cung Gỗ – Trượt Thanh Gỗ Mở Đường</title>
@@ -810,14 +810,13 @@ const sfx = {
   tilt() { if (!ok()) return; const t = AC.currentTime; nz(t, 0.12, 0.06, { type: 'lowpass', f0: 500 }); modal(t, 130, 0.08, MAT.wood, 0.15); },
   roll(n) { if (!ok()) return; const t = AC.currentTime, at = k => (-5 + Math.sqrt(25 + 56 * k)) / 28, dur = at(n) + 0.04; nz(t, dur, 0.16, { type: 'bandpass', f0: 240, f1: 420, q: 1.2, attack: 0.04 }); nz(t, dur, 0.05, { type: 'highpass', f0: 2500, attack: 0.04 }); for (let k = 1; k <= n; k++) modal(t + at(k - 0.5), rand(900, 1300), 0.018, MAT.wood, 0.04); },
   hit(x, v) { if (!ok()) return; const t = AC.currentTime + 0.02, p = panTo(x); modal(t, 190, 0.28 * v, MAT.wood, 0.22, p); modal(t, 2400, 0.05 * v, MAT.glass, 0.25, p); },
-  // bi thuỷ tinh rơi vào lỗ gỗ: chạm mép lỗ → rơi → đập đáy hộp gỗ rỗng → nảy nhỏ dần (khoảng cách ngắn dần) → lăn vòng lách cách rồi nằm yên
+  // bi rơi vào lỗ gỗ: chạm mép → rơi → "cộp" trầm dưới đáy hộp gỗ → nảy nhẹ 2 lần → lăn nằm yên
   drop(x) { if (!ok()) return; const t = AC.currentTime, p = panTo(x);
-    modal(t, 2900, 0.05, MAT.glass, 0.04, p); modal(t, 520, 0.07, MAT.wood, 0.05, p); nz(t, 0.025, 0.05, { type: 'highpass', f0: 3000, dest: p });
-    let tt = t + 0.11, dt = 0.17, a = 1; const box = rand(150, 175);
-    for (let k = 0; k < 9; k++) { modal(tt, box * (1 + k * 0.015), 0.34 * a, MAT.wood, 0.1 + 0.2 * a, p, { rev: true }); modal(tt, rand(2600, 3600), 0.09 * a, MAT.glass, 0.035 + 0.03 * a, p); nz(tt, 0.03, 0.14 * a, { type: 'lowpass', f0: 900, dest: p }); if (k === 0) osc('sine', box * 0.72, tt, 0.45, 0.07, { dest: p });
-      tt += dt; dt *= 0.66; a *= 0.6; }
-    for (let j = 0; j < 12; j++) { const tj = tt + j * 0.05 * (1 + j * 0.09), aj = 1 - j / 12; modal(tj, rand(3200, 4200), 0.018 * aj, MAT.glass, 0.03, p); }
-    nz(tt, 0.75, 0.05, { type: 'bandpass', f0: 320, f1: 180, q: 1.4, attack: 0.02, dest: p }); },
+    modal(t, 340, 0.07, MAT.wood, 0.05, p); nz(t, 0.03, 0.04, { type: 'lowpass', f0: 1400, dest: p });
+    const box = rand(92, 104); let tt = t + 0.12, dt = 0.15, a = 1;
+    for (let k = 0; k < 3; k++) { modal(tt, box * (1 + k * 0.03), 0.42 * a, MAT.wood, 0.12 + 0.24 * a, p, { rev: true }); modal(tt, rand(1250, 1500), 0.03 * a, MAT.glass, 0.035, p); nz(tt, 0.05, 0.2 * a, { type: 'lowpass', f0: 480, dest: p }); if (k === 0) osc('sine', box * 0.8, tt, 0.5, 0.16, { slide: box * 0.6, dest: p });
+      tt += dt; dt *= 0.6; a *= 0.36; }
+    nz(tt, 0.45, 0.045, { type: 'bandpass', f0: 210, f1: 120, q: 1.2, attack: 0.02, dest: p }); },
   trap() { if (!ok()) return; const t = AC.currentTime; osc('sine', 700, t, 0.6, 0.12, { slide: 120 }); nz(t, 0.5, 0.08, { type: 'lowpass', f0: 1200, f1: 200 }); modal(t + 0.55, 80, 0.2, MAT.wood, 0.3); },
   grab() { if (!ok()) return; modal(AC.currentTime, 320, 0.08, MAT.wood, 0.1); },
   tick() { if (!ok()) return; modal(AC.currentTime, rand(500, 650), 0.05, MAT.wood, 0.06); },
